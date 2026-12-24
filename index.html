@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Veloce Motors — Luxury Car Dealership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --bg2:#eae5d9; --card:#fffdf8; --ink:#141310; --muted:#6d675c;
+  --line:rgba(20,19,16,.14); --amber:#d98e00; --amber2:#f5b301; --dark:#0a0a09;
+  --shadow:0 24px 60px rgba(20,19,16,.16);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c0c0b;--bg2:#121210;--card:#171714;--ink:#f3efe6;--muted:#a79f8f;--line:rgba(243,239,230,.14);--amber:#f5b301;--shadow:0 24px 60px rgba(0,0,0,.55)}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px}
+.wrap{width:min(1240px,92%);margin:0 auto}
+.bebas{font-family:"Bebas Neue",sans-serif;letter-spacing:.02em;font-weight:400}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--amber)}
+h2.title{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.6rem);line-height:.95;margin:.35rem 0 .6rem}
+.lead{color:var(--muted);max-width:620px}
+section{padding:clamp(4rem,9vw,7rem) 0}
+.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--amber2);color:#141310;font-weight:800;padding:.85rem 1.6rem;border-radius:999px;border:1px solid var(--amber2);transition:.25s;font-size:.95rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(245,179,1,.35)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn.ghost:hover{border-color:#fff;box-shadow:none}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:60;transition:.3s;color:#fff}
+nav .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 0}
+nav.scrolled{background:rgba(10,10,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+.logo{font-family:"Bebas Neue",sans-serif;font-size:1.9rem;letter-spacing:.14em;line-height:1}
+.logo span{color:var(--amber2)}
+.logo small{display:block;font-family:Manrope;font-size:.56rem;font-weight:800;letter-spacing:.42em;color:rgba(255,255,255,.65)}
+.navlinks{display:flex;gap:2rem;font-weight:700;font-size:.9rem}
+.navlinks a{padding:.5rem 0;opacity:.88}
+.navlinks a:hover{opacity:1;color:var(--amber2)}
+.nav-cta{background:var(--amber2);color:#141310;font-weight:800;padding:.65rem 1.25rem;border-radius:999px;font-size:.88rem;display:inline-flex;align-items:center;min-height:44px}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;width:46px;height:46px;font-size:1.2rem}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--dark);overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;animation:heroZoom 9s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 34%,transparent 52%,rgba(0,0,0,.88))}
+.hero-in{position:relative;z-index:2;width:min(1240px,92%);margin:0 auto;padding:8.5rem 0 3.2rem}
+.hero .kicker{display:flex;align-items:center;gap:.8rem;font-size:.72rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--amber2)}
+.hero .kicker::before{content:"";width:44px;height:2px;background:var(--amber2)}
+.hero h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(3.6rem,10.5vw,9.5rem);line-height:.88;margin:.6rem 0 .4rem;text-transform:uppercase}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.85)}
+.hero h1 .amb{color:var(--amber2)}
+.hero p.sub{max-width:540px;color:rgba(255,255,255,.82);font-size:1.05rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.7rem 0 2.6rem}
+.hero-specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.hero-specs div{padding:1.1rem 1rem 0 0}
+.hero-specs b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2rem;display:block;line-height:1}
+.hero-specs b i{font-style:normal;color:var(--amber2);font-size:1.05rem}
+.hero-specs span{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.hero-tag{position:absolute;z-index:2;right:4%;top:22%;writing-mode:vertical-rl;font-size:.68rem;font-weight:800;letter-spacing:.4em;color:rgba(255,255,255,.55);text-transform:uppercase}
+
+/* MARQUEE */
+.marquee{background:var(--amber2);color:#141310;overflow:hidden;padding:.75rem 0;transform:rotate(-1.1deg)}
+.marquee-track{display:flex;gap:2.6rem;width:max-content;animation:scroll 26s linear infinite;font-family:"Bebas Neue",sans-serif;font-size:1.45rem;letter-spacing:.12em;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* COLLECTION */
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.2rem;margin-bottom:1.8rem}
+.filters{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:800;font-size:.86rem;padding:.6rem 1.15rem;border-radius:999px;transition:.2s}
+.chip:hover{border-color:var(--amber)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2rem}
+.tools input,.tools select{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:.75rem 1rem;min-height:48px}
+.tools input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.car{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.car:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.car .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111}
+.car .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.car:hover .ph img{transform:scale(1.07)}
+.badge{position:absolute;top:.9rem;left:.9rem;background:rgba(10,10,9,.78);color:var(--amber2);font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:.42rem .75rem;border-radius:999px;backdrop-filter:blur(6px)}
+.car .bd{padding:1.3rem 1.35rem 1.45rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.car h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.85rem;line-height:1}
+.car .cat{color:var(--muted);font-size:.85rem;font-weight:600}
+.specrow{display:flex;gap:1.1rem;border-block:1px solid var(--line);padding:.75rem 0;margin:.7rem 0;font-size:.8rem;color:var(--muted);font-weight:700}
+.specrow b{display:block;color:var(--ink);font-size:.98rem}
+.price-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.price{font-weight:800;font-size:1.12rem}
+.price small{display:block;color:var(--muted);font-weight:600;font-size:.72rem}
+.view-btn{background:var(--ink);color:var(--bg);border:none;border-radius:999px;padding:.65rem 1.2rem;font-weight:800;font-size:.86rem;transition:.2s}
+.view-btn:hover{background:var(--amber2);color:#141310}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 1rem;border:1px dashed var(--line);border-radius:22px}
+
+/* EXPERIENCE */
+.exp{background:var(--dark);color:#f3efe6;border-radius:clamp(0px,3vw,36px);margin:0 clamp(0px,2vw,24px)}
+.exp-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.exp .ph{border-radius:24px;overflow:hidden;position:relative}
+.exp .ph img{width:100%;height:100%;min-height:420px;object-fit:cover}
+.exp .ph figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(10,10,9,.78);color:#fff;padding:.6rem 1rem;border-radius:12px;font-size:.82rem;font-weight:700;backdrop-filter:blur(6px)}
+.exp .lead{color:rgba(243,239,230,.7)}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-top:2rem}
+.feat{border:1px solid rgba(243,239,230,.16);border-radius:18px;padding:1.15rem}
+.feat .ic{font-size:1.35rem;color:var(--amber2)}
+.feat h4{margin:.45rem 0 .25rem;font-size:1rem}
+.feat p{color:rgba(243,239,230,.66);font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.2rem;border-top:1px solid rgba(243,239,230,.16);padding-top:2rem;text-align:center}
+.stats b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2.7rem;color:var(--amber2);display:block;line-height:1}
+.stats span{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,239,230,.6)}
+
+/* FINANCE + BOOKING */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(1.5rem,3.5vw,2.4rem)}
+.panel h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2.2rem;line-height:1;margin:.3rem 0 .4rem}
+.panel .sub{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem}
+label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:1rem 0 .45rem}
+select,input[type=text],input[type=tel],input[type=date]{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:.8rem 1rem;min-height:50px}
+input[type=range]{width:100%;accent-color:var(--amber2);height:36px}
+.range-val{font-weight:800;color:var(--amber)}
+.calc-out{background:var(--dark);color:#f3efe6;border-radius:18px;padding:1.4rem;margin-top:1.5rem}
+.calc-out .monthly{font-family:"Bebas Neue",sans-serif;font-size:3rem;line-height:1;color:var(--amber2)}
+.calc-out .rows{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.2rem;margin-top:1rem;font-size:.88rem;color:rgba(243,239,230,.72)}
+.calc-out .rows b{color:#fff;display:block;font-size:1rem}
+.slots{display:flex;flex-wrap:wrap;gap:.5rem}
+.slot{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.55rem 1.05rem;font-weight:800;font-size:.85rem}
+.slot.on{background:var(--amber2);color:#141310;border-color:var(--amber2)}
+.form-btn{width:100%;justify-content:center;margin-top:1.6rem}
+.err{color:#d33;font-size:.86rem;font-weight:700;margin-top:.7rem;min-height:1.2em}
+.slip{display:none;margin-top:1.4rem;border:1.5px dashed var(--amber);border-radius:18px;padding:1.3rem;background:var(--bg)}
+.slip.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.slip h4{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.6rem}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;font-size:.92rem;margin:.7rem 0 1rem}
+.slip dt{color:var(--muted);font-weight:700}
+.slip dd{font-weight:800;text-align:right}
+
+/* TRADE */
+.trade{position:relative;border-radius:clamp(0px,3vw,36px);margin:0 clamp(0px,2vw,24px);overflow:hidden;color:#fff}
+.trade img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.trade::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45) 60%,rgba(0,0,0,.15))}
+.trade-in{position:relative;z-index:2;padding:clamp(3.5rem,8vw,6rem) 0;max-width:640px}
+.trade .lead{color:rgba(255,255,255,.78)}
+.steps{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
+.steps span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.5rem 1rem;font-size:.84rem;font-weight:700;background:rgba(0,0,0,.35)}
+
+footer{background:var(--dark);color:rgba(243,239,230,.72);padding:3.5rem 0 calc(2.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin-top:clamp(3rem,7vw,5rem)}
+.foot{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between}
+footer .logo{color:#fff}
+footer a{padding:.35rem 0;display:inline-block}
+footer a:hover{color:var(--amber2)}
+.foot h5{color:#fff;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.7rem}
+.copy{border-top:1px solid rgba(243,239,230,.14);margin-top:2.4rem;padding-top:1.4rem;font-size:.84rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(5,5,4,.72);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.sheet{background:var(--card);color:var(--ink);border-radius:26px;max-width:880px;width:100%;max-height:92svh;overflow:auto;animation:pop .3s ease}
+.sheet .ph{position:relative;aspect-ratio:16/8;background:#111}
+.sheet .ph img{width:100%;height:100%;object-fit:cover}
+.close{position:absolute;top:1rem;right:1rem;width:46px;height:46px;border-radius:50%;border:none;background:rgba(10,10,9,.75);color:#fff;font-size:1.15rem}
+.sheet .bd{padding:clamp(1.4rem,4vw,2.4rem)}
+.sheet h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:.95}
+.sheet .desc{color:var(--muted);margin:.7rem 0 1.3rem;max-width:640px}
+.sheet .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.6rem}
+.sheet .specs div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:1rem;text-align:center}
+.sheet .specs b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.7rem;display:block;line-height:1}
+.sheet .specs span{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sheet .actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.sheet .price{font-size:1.5rem;margin-right:auto}
+.toast{position:fixed;left:50%;bottom:calc(1.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,140%);z-index:120;background:var(--dark);color:#fff;border:1px solid rgba(255,255,255,.2);padding:.85rem 1.4rem;border-radius:999px;font-weight:800;font-size:.9rem;transition:.35s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{transform:translateY(14px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .exp-grid,.two{grid-template-columns:1fr}
+  .navlinks{display:none;position:absolute;top:100%;left:4%;right:4%;flex-direction:column;gap:0;background:rgba(10,10,9,.96);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:.8rem 1.3rem}
+  .navlinks.open{display:flex}
+  .navlinks a{padding:.85rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .burger{display:block}
+  .nav-cta{display:none}
+  .hero-tag{display:none}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .hero-specs{grid-template-columns:repeat(2,1fr);gap:.4rem}
+  .stats{grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .feats{grid-template-columns:1fr}
+  .sheet .specs{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:clamp(3rem,13.5vw,4.4rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .reveal{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap bar">
+    <a class="logo" href="#top">VELOCE<span>.</span><small>MOTORS</small></a>
+    <div class="navlinks" id="navLinks">
+      <a href="#collection">Collection</a>
+      <a href="#experience">Experience</a>
+      <a href="#finance">Finance</a>
+      <a href="#trade">Trade-In</a>
+      <a href="#book">Test Drive</a>
+    </div>
+    <a class="nav-cta" href="#book">Book a Test Drive</a>
+    <button class="burger" id="burger" aria-label="Open menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="bg" src="assets/img1.jpg" alt="Black McLaren supercar under amber light in a dark showroom">
+  <div class="hero-tag">Est. 2009 — Lahore · Karachi · Islamabad</div>
+  <div class="hero-in">
+    <p class="kicker">Veloce Motors — Luxury &amp; Supercars</p>
+    <h1>Drive the<br><span class="out">Extra</span><br><span class="amb">Ordinary</span></h1>
+    <p class="sub">Pakistan's destination for supercars, grand tourers and chauffeur-class luxury. Every car inspected, certified and delivered to your door.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#collection">Explore the Collection →</a>
+      <a class="btn ghost" href="#book">Book a Test Drive</a>
+    </div>
+    <div class="hero-specs">
+      <div><b>710 <i>HP</i></b><span>McLaren 720S</span></div>
+      <div><b>2.9 <i>SEC</i></b><span>0–100 km/h</span></div>
+      <div><b>341 <i>KM/H</i></b><span>Top Speed</span></div>
+      <div><b>Rs 24.6 <i>CR</i></b><span>Showroom Price</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<section id="collection">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">The Collection</p>
+        <h2 class="title">Cars in the showroom</h2>
+        <p class="lead">Hand-picked, low-mileage and fully documented. Tap any car for full specifications.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip on" data-f="all">All Cars</button>
+        <button class="chip" data-f="Supercar">Supercars</button>
+        <button class="chip" data-f="Grand Tourer">Grand Tourers</button>
+        <button class="chip" data-f="Luxury">Luxury</button>
+      </div>
+    </div>
+    <div class="tools">
+      <input type="text" id="search" placeholder="Search make or model… e.g. Porsche" aria-label="Search cars">
+      <select id="sort" aria-label="Sort cars">
+        <option value="featured">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="power">Most Powerful</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="exp" id="experience">
+  <div class="wrap">
+    <div class="exp-grid">
+      <figure class="ph reveal">
+        <img src="assets/img2.jpg" alt="Quilted leather luxury car interior with digital dashboard at night">
+        <figcaption>Private viewing lounge — by appointment</figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="eyebrow">The Veloce Experience</p>
+        <h2 class="title">More than a<br>dealership</h2>
+        <p class="lead">From the first viewing to the first service, one dedicated advisor looks after you and your car — discreetly, and for as long as you own it.</p>
+        <div class="feats">
+          <div class="feat"><div class="ic">◆</div><h4>150-Point Certification</h4><p>Every car passes a full mechanical, paint and history inspection before it reaches the floor.</p></div>
+          <div class="feat"><div class="ic">◆</div><h4>2-Year Warranty</h4><p>Engine, gearbox and electronics covered nationwide, extendable to five years.</p></div>
+          <div class="feat"><div class="ic">◆</div><h4>Doorstep Delivery</h4><p>Enclosed-trailer delivery anywhere in Pakistan, detailed and fuelled on arrival.</p></div>
+          <div class="feat"><div class="ic">◆</div><h4>Private Sourcing</h4><p>Looking for something rare? Our buyers source from the UK, UAE and Japan to order.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div><b data-count="16">16</b><span>Years in Business</span></div>
+      <div><b data-count="2400">2,400+</b><span>Cars Delivered</span></div>
+      <div><b data-count="98">98</b><span>% Happy Owners</span></div>
+      <div><b data-count="3">3</b><span>Showrooms</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="finance">
+  <div class="wrap">
+    <div class="reveal" style="margin-bottom:2rem">
+      <p class="eyebrow">Finance &amp; Test Drive</p>
+      <h2 class="title">Own it your way</h2>
+      <p class="lead">Plan your monthly instalment in seconds, then book a private test drive at a time that suits you.</p>
+    </div>
+    <div class="two">
+      <div class="panel reveal">
+        <p class="eyebrow">Finance Calculator</p>
+        <h3>Monthly instalment</h3>
+        <p class="sub">Indicative figures at 14% annual markup. Final approval through our partner banks.</p>
+        <label for="calcCar">Choose your car</label>
+        <select id="calcCar"></select>
+        <label for="down">Down payment — <span class="range-val" id="downVal"></span></label>
+        <input type="range" id="down" min="20" max="80" step="5" value="40">
+        <label for="years">Tenure — <span class="range-val" id="yearsVal"></span></label>
+        <input type="range" id="years" min="1" max="7" step="1" value="5">
+        <div class="calc-out">
+          <div style="font-size:.74rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,239,230,.6)">You pay monthly</div>
+          <div class="monthly" id="monthly">—</div>
+          <div class="rows">
+            <div>Car price<b id="rPrice">—</b></div>
+            <div>Down payment<b id="rDown">—</b></div>
+            <div>Amount financed<b id="rLoan">—</b></div>
+            <div>Total payable<b id="rTotal">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal" id="book">
+        <p class="eyebrow">Private Test Drive</p>
+        <h3>Book your drive</h3>
+        <p class="sub">45 minutes, your route, our advisor riding along. Bring your driving licence.</p>
+        <label for="bkName">Your name</label>
+        <input type="text" id="bkName" placeholder="e.g. Ahmed Khan" autocomplete="name">
+        <label for="bkPhone">Mobile number</label>
+        <input type="tel" id="bkPhone" placeholder="03XX-XXXXXXX" autocomplete="tel">
+        <label for="bkCar">Car</label>
+        <select id="bkCar"></select>
+        <label for="bkDate">Preferred date</label>
+        <input type="date" id="bkDate">
+        <label>Time slot</label>
+        <div class="slots" id="slots">
+          <button type="button" class="slot">11:00 AM</button>
+          <button type="button" class="slot on">1:00 PM</button>
+          <button type="button" class="slot">3:00 PM</button>
+          <button type="button" class="slot">5:00 PM</button>
+          <button type="button" class="slot">7:00 PM</button>
+        </div>
+        <p class="err" id="bkErr"></p>
+        <button class="btn form-btn" id="bkBtn">Confirm Test Drive →</button>
+        <div class="slip" id="slip">
+          <h4>✓ Booking Confirmed</h4>
+          <dl id="slipBody"></dl>
+          <button class="btn dark" id="copySlip" style="width:100%;justify-content:center">Copy Booking Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trade" id="trade">
+  <img src="assets/img3.jpg" alt="Black Mercedes-AMG GT coupe">
+  <div class="wrap trade-in reveal">
+    <p class="eyebrow">Trade-In</p>
+    <h2 class="title">Your current car<br>is your deposit</h2>
+    <p class="lead">Bring us your car — any make, any condition. We value it on the spot, settle any outstanding finance, and put the balance straight toward your next Veloce.</p>
+    <div class="steps">
+      <span>1 · Free valuation</span><span>2 · Same-day offer</span><span>3 · Paperwork handled</span><span>4 · Drive away</span>
+    </div>
+    <a class="btn" href="#book">Get My Car Valued →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:300px">
+        <a class="logo" href="#top">VELOCE<span>.</span><small>MOTORS</small></a>
+        <p style="margin-top:1rem;font-size:.92rem">Luxury, supercar and grand-touring automobiles — certified, warranted and delivered across Pakistan since 2009.</p>
+      </div>
+      <div>
+        <h5>Showrooms</h5>
+        <p>MM Alam Road, Lahore<br>Shahrah-e-Faisal, Karachi<br>Blue Area, Islamabad</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <a href="#collection">Collection</a><br>
+        <a href="#experience">Experience</a><br>
+        <a href="#finance">Finance</a><br>
+        <a href="#trade">Trade-In</a>
+      </div>
+      <div>
+        <h5>Opening Hours</h5>
+        <p>Mon – Sat · 10 AM – 9 PM<br>Sunday · 12 PM – 8 PM<br><br>Private viewings by appointment</p>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 Veloce Motors. All rights reserved.</span><span>Prices include duties; registration extra.</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="ph"><img id="mImg" src="assets/img1.jpg" alt="Selected car"><button class="close" id="mClose" aria-label="Close">✕</button></div>
+    <div class="bd">
+      <p class="eyebrow" id="mCat"></p>
+      <h3 id="mName"></h3>
+      <p class="desc" id="mDesc"></p>
+      <div class="specs" id="mSpecs"></div>
+      <div class="actions">
+        <div class="price" id="mPrice"></div>
+        <button class="btn dark" id="mFinance">Calculate Finance</button>
+        <button class="btn" id="mBook">Book Test Drive →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var CARS=[
+ {id:1,name:"McLaren 720S",cat:"Supercar",img:"assets/img1.jpg",price:24.6,hp:710,zero:"2.9s",top:"341 km/h",year:2024,km:"3,200 km",desc:"Carbon-fibre monocoque, twin-turbo V8 and doors that open to the sky. Finished in Onyx Black over amber-accented Alcantara — the centrepiece of our Lahore floor."},
+ {id:2,name:"Porsche 911 Turbo S",cat:"Supercar",img:"assets/img4.jpg",price:14.8,hp:640,zero:"2.7s",top:"330 km/h",year:2023,km:"8,450 km",desc:"The everyday supercar. Launch control, all-wheel drive and a cabin you can cross the country in. Jet Black with yellow PCCB calipers and Sport Chrono."},
+ {id:3,name:"Lamborghini Huracán EVO",cat:"Supercar",img:"assets/img5.jpg",price:22.5,hp:631,zero:"2.9s",top:"325 km/h",year:2023,km:"5,900 km",desc:"A naturally aspirated 5.2-litre V10 that revs to 8,500 rpm. Giallo Inti pearl paint, lift system and full Lamborghini service history."},
+ {id:4,name:"Ferrari SF90 Stradale",cat:"Supercar",img:"assets/img6.jpg",price:28.9,hp:986,zero:"2.5s",top:"340 km/h",year:2024,km:"1,850 km",desc:"Ferrari's plug-in hybrid flagship — 986 horsepower, electric front axle and Rosso Corsa over tan Daytona seats. Collector grade, one owner."},
+ {id:5,name:"Rolls-Royce Phantom",cat:"Luxury",img:"assets/img7.jpg",price:32.0,hp:563,zero:"5.4s",top:"250 km/h",year:2022,km:"11,300 km",desc:"The quietest seat in motoring. Starlight headliner, rear theatre screens and coach doors. Black Diamond with a hand-painted gold coachline."},
+ {id:6,name:"Bentley Continental GT",cat:"Grand Tourer",img:"assets/img8.jpg",price:19.7,hp:542,zero:"4.0s",top:"318 km/h",year:2024,km:"4,100 km",desc:"Hand-built in Crewe: twin-turbo V8, rotating dashboard display and diamond-quilted hides. The grand tourer every other GT is measured against."}
+];
+var filter="all",query="",sort="featured",current=null,slot="1:00 PM";
+var grid=document.getElementById("grid");
+function fmtCr(v){return "Rs "+v.toFixed(1)+" Crore"}
+function fmtRs(n){
+  if(n>=10000000)return "Rs "+(n/10000000).toFixed(2)+" Crore";
+  if(n>=100000)return "Rs "+(n/100000).toFixed(1)+" Lakh";
+  return "Rs "+Math.round(n).toLocaleString("en-PK");
+}
+function render(){
+  var list=CARS.filter(function(c){
+    return (filter==="all"||c.cat===filter)&&c.name.toLowerCase().indexOf(query)>-1;
+  });
+  if(sort==="low")list.sort(function(a,b){return a.price-b.price});
+  if(sort==="high")list.sort(function(a,b){return b.price-a.price});
+  if(sort==="power")list.sort(function(a,b){return b.hp-a.hp});
+  if(!list.length){grid.innerHTML='<div class="empty">No cars match your search. Try another model or category.</div>';return}
+  grid.innerHTML=list.map(function(c){
+    return '<article class="car"><div class="ph"><img src="'+c.img+'" alt="'+c.name+'"><span class="badge">'+c.cat+'</span></div>'+
+    '<div class="bd"><h3>'+c.name+'</h3><p class="cat">'+c.year+' · '+c.km+' · Certified</p>'+
+    '<div class="specrow"><span><b>'+c.hp+' hp</b>Power</span><span><b>'+c.zero+'</b>0–100</span><span><b>'+c.top+'</b>Top speed</span></div>'+
+    '<div class="price-row"><div class="price">'+fmtCr(c.price)+'<small>or '+fmtRs(monthlyFor(c.price*10000000,40,5))+'/month</small></div>'+
+    '<button class="view-btn" data-id="'+c.id+'">View Car</button></div></div></article>';
+  }).join("");
+  var btns=grid.querySelectorAll(".view-btn");
+  for(var i=0;i<btns.length;i++)btns[i].addEventListener("click",function(){openCar(+this.getAttribute("data-id"))});
+}
+function monthlyFor(price,downPct,years){
+  var loan=price*(1-downPct/100),r=0.14/12,n=years*12;
+  return loan*r/(1-Math.pow(1+r,-n));
+}
+document.getElementById("filters").addEventListener("click",function(e){
+  if(!e.target.classList.contains("chip"))return;
+  var chips=this.querySelectorAll(".chip");
+  for(var i=0;i<chips.length;i++)chips[i].classList.remove("on");
+  e.target.classList.add("on");filter=e.target.getAttribute("data-f");render();
+});
+document.getElementById("search").addEventListener("input",function(){query=this.value.trim().toLowerCase();render()});
+document.getElementById("sort").addEventListener("change",function(){sort=this.value;render()});
+
+/* selects */
+var opts=CARS.map(function(c){return '<option value="'+c.id+'">'+c.name+' — '+fmtCr(c.price)+'</option>'}).join("");
+document.getElementById("calcCar").innerHTML=opts;
+document.getElementById("bkCar").innerHTML=opts;
+
+/* calculator */
+function calc(){
+  var c=CARS.filter(function(x){return x.id==document.getElementById("calcCar").value})[0];
+  var down=+document.getElementById("down").value,years=+document.getElementById("years").value;
+  var price=c.price*10000000,m=monthlyFor(price,down,years);
+  document.getElementById("downVal").textContent=down+"% ("+fmtRs(price*down/100)+")";
+  document.getElementById("yearsVal").textContent=years+(years>1?" years":" year");
+  document.getElementById("monthly").textContent=fmtRs(m);
+  document.getElementById("rPrice").textContent=fmtRs(price);
+  document.getElementById("rDown").textContent=fmtRs(price*down/100);
+  document.getElementById("rLoan").textContent=fmtRs(price*(1-down/100));
+  document.getElementById("rTotal").textContent=fmtRs(price*down/100+m*years*12);
+}
+["calcCar","down","years"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+
+/* modal */
+var modal=document.getElementById("modal");
+function openCar(id){
+  current=CARS.filter(function(c){return c.id===id})[0];
+  document.getElementById("mImg").src=current.img;
+  document.getElementById("mImg").alt=current.name;
+  document.getElementById("mCat").textContent=current.cat+" · "+current.year+" · "+current.km;
+  document.getElementById("mName").textContent=current.name;
+  document.getElementById("mDesc").textContent=current.desc;
+  document.getElementById("mPrice").innerHTML=fmtCr(current.price)+'<small style="display:block;color:var(--muted);font-size:.75rem;font-weight:600">Certified · 2-year warranty included</small>';
+  document.getElementById("mSpecs").innerHTML=
+    "<div><b>"+current.hp+"</b><span>Horsepower</span></div>"+
+    "<div><b>"+current.zero+"</b><span>0–100 km/h</span></div>"+
+    "<div><b>"+current.top+"</b><span>Top Speed</span></div>"+
+    "<div><b>"+current.year+"</b><span>Model Year</span></div>";
+  modal.classList.add("open");document.body.style.overflow="hidden";
+}
+function closeModal(){modal.classList.remove("open");document.body.style.overflow=""}
+document.getElementById("mClose").addEventListener("click",closeModal);
+modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+document.getElementById("mBook").addEventListener("click",function(){
+  document.getElementById("bkCar").value=current.id;closeModal();
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+  toast(current.name+" selected — pick your date and time");
+});
+document.getElementById("mFinance").addEventListener("click",function(){
+  document.getElementById("calcCar").value=current.id;calc();closeModal();
+  document.getElementById("finance").scrollIntoView({behavior:"smooth"});
+});
+
+/* booking */
+document.getElementById("slots").addEventListener("click",function(e){
+  if(!e.target.classList.contains("slot"))return;
+  var s=this.querySelectorAll(".slot");
+  for(var i=0;i<s.length;i++)s[i].classList.remove("on");
+  e.target.classList.add("on");slot=e.target.textContent;
+});
+var dateInput=document.getElementById("bkDate");
+dateInput.min=new Date().toISOString().split("T")[0];
+var slipText="";
+function esc(t){return t.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+document.getElementById("bkBtn").addEventListener("click",function(){
+  var name=document.getElementById("bkName").value.trim();
+  var phone=document.getElementById("bkPhone").value.trim();
+  var date=dateInput.value,err=document.getElementById("bkErr");
+  var car=CARS.filter(function(c){return c.id==document.getElementById("bkCar").value})[0];
+  if(name.length<3){err.textContent="Please enter your full name.";return}
+  if(phone.replace(/\D/g,"").length<10){err.textContent="Please enter a valid mobile number.";return}
+  if(!date){err.textContent="Please choose a date for your test drive.";return}
+  err.textContent="";
+  var ref="VM-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  var nice=new Date(date+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  document.getElementById("slipBody").innerHTML=
+    "<dt>Reference</dt><dd>"+ref+"</dd><dt>Name</dt><dd>"+esc(name)+"</dd><dt>Mobile</dt><dd>"+esc(phone)+"</dd>"+
+    "<dt>Car</dt><dd>"+car.name+"</dd><dt>Date</dt><dd>"+nice+"</dd><dt>Time</dt><dd>"+slot+"</dd>";
+  slipText="Veloce Motors Test Drive\nReference: "+ref+"\nName: "+name+"\nMobile: "+phone+"\nCar: "+car.name+"\nDate: "+nice+"\nTime: "+slot;
+  document.getElementById("slip").classList.add("show");
+  toast("Test drive booked — see you soon, "+name.split(" ")[0]+"!");
+});
+document.getElementById("copySlip").addEventListener("click",function(){
+  if(navigator.clipboard)navigator.clipboard.writeText(slipText);
+  toast("Booking details copied");
+});
+
+/* toast, nav, marquee, reveal, counters */
+var toastTimer;
+function toast(msg){
+  var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3200);
+}
+window.addEventListener("scroll",function(){
+  document.getElementById("nav").classList.toggle("scrolled",window.scrollY>40);
+});
+document.getElementById("burger").addEventListener("click",function(){
+  document.getElementById("navLinks").classList.toggle("open");
+});
+document.getElementById("navLinks").addEventListener("click",function(){this.classList.remove("open")});
+var brands="McLAREN ✦ PORSCHE ✦ LAMBORGHINI ✦ FERRARI ✦ ROLLS-ROYCE ✦ BENTLEY ✦ MERCEDES-AMG ✦ ASTON MARTIN ✦ ";
+document.getElementById("marquee").innerHTML="<span>"+brands+"</span><span>"+brands+"</span>";
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add("in");
+    var counters=e.target.querySelectorAll("[data-count]");
+    counters.forEach(function(el){
+      var target=+el.getAttribute("data-count"),start=null;
+      function step(ts){
+        if(!start)start=ts;
+        var p=Math.min((ts-start)/1400,1);
+        el.textContent=Math.round(target*p).toLocaleString("en-PK")+(p===1&&target>100?"+":"");
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    io.unobserve(e.target);
+  });
+},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+render();calc();
+</script>
+</body>
+</html>
